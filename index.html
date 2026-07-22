@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sooryadeva Motor Driving School — Unlimited Classes, Flexible Timings</title>
+<meta name="description" content="Learn to drive with Sooryadeva Motor Driving School. Unlimited classes, morning, evening and Sunday batches. Book your slot on WhatsApp today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt: #1C1E22;
+    --asphalt-2: #26292F;
+    --asphalt-3: #303339;
+    --line: #3A3E45;
+    --marking: #F5C518;
+    --marking-dim: #C9A315;
+    --white: #F6F5F1;
+    --white-dim: #B9B8B3;
+    --sign-green: #1F6F4A;
+    --sign-green-dark: #164F35;
+    --stop-red: #D6432E;
+    --stop-red-dark: #A82F1F;
+
+    --display: 'Oswald', sans-serif;
+    --body: 'Work Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--asphalt);
+    color:var(--white);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  img,svg{ display:block; max-width:100%; }
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  h1,h2,h3{ font-family:var(--display); text-transform:uppercase; letter-spacing:0.02em; line-height:1.05; }
+
+  /* ---------- Focus visibility ---------- */
+  a:focus-visible, button:focus-visible{
+    outline:3px solid var(--marking);
+    outline-offset:3px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(28,30,34,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+    max-width:1120px; margin:0 auto;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--display); font-weight:600;
+    font-size:1.15rem; letter-spacing:0.03em; text-transform:uppercase;
+  }
+  .brand-mark{
+    width:34px; height:34px; flex:none;
+  }
+  .brand small{
+    display:block; font-family:var(--body); text-transform:none;
+    font-size:0.62rem; letter-spacing:0.08em; color:var(--white-dim); font-weight:500;
+  }
+  .header-cta{
+    display:flex; align-items:center; gap:10px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--display); font-weight:600; text-transform:uppercase;
+    letter-spacing:0.04em; font-size:0.82rem;
+    padding:11px 18px;
+    border-radius:4px;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform 0.15s ease, background 0.15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-whatsapp{
+    background:var(--sign-green);
+    color:var(--white);
+    border-color:var(--sign-green-dark);
+  }
+  .btn-whatsapp:hover{ background:var(--sign-green-dark); }
+  .btn-call{
+    background:transparent;
+    color:var(--white);
+    border-color:var(--line);
+  }
+  .btn-call:hover{ border-color:var(--marking); color:var(--marking); }
+  .btn-ghost-yellow{
+    background:transparent; border-color:var(--marking); color:var(--marking);
+  }
+  .btn-ghost-yellow:hover{ background:var(--marking); color:var(--asphalt); }
+
+  @media (max-width:640px){
+    .header-cta .btn-call span.txt{ display:none; }
+    .header-cta .btn-call{ padding:11px 12px; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:76px 0 64px;
+    overflow:hidden;
+  }
+  .hero-road{
+    position:absolute; inset:0; z-index:0; opacity:0.9;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:40px; align-items:center;
+  }
+  @media (max-width:860px){
+    .hero-inner{ grid-template-columns:1fr; }
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em;
+    color:var(--marking); text-transform:uppercase;
+    padding:6px 12px; border:1px dashed var(--marking-dim); border-radius:3px;
+    margin-bottom:22px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5.4vw, 4.1rem);
+    color:var(--white);
+    margin-bottom:20px;
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--marking);
+  }
+  .hero p.lead{
+    font-size:1.08rem; color:var(--white-dim); max-width:46ch; margin-bottom:32px;
+  }
+  .hero-ctas{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:28px; }
+  .hero-ctas .btn{ padding:15px 26px; font-size:0.9rem; }
+  .hero-note{
+    display:flex; align-items:center; gap:10px;
+    font-family:var(--mono); font-size:0.78rem; color:var(--white-dim);
+  }
+  .hero-note .dot{ width:8px; height:8px; border-radius:50%; background:var(--sign-green); box-shadow:0 0 0 4px rgba(31,111,74,0.25); }
+
+  .hero-plate{
+    position:relative; z-index:2;
+    background:var(--sign-green);
+    border:3px solid var(--white);
+    border-radius:10px;
+    padding:26px 24px;
+    box-shadow:0 18px 40px rgba(0,0,0,0.45);
+    transform:rotate(-2deg);
+  }
+  .hero-plate-head{
+    font-family:var(--mono); font-size:0.7rem; letter-spacing:0.16em;
+    color:rgba(246,245,241,0.75); text-transform:uppercase; margin-bottom:14px;
+    display:flex; justify-content:space-between;
+  }
+  .hero-plate-row{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:10px 0; border-top:1px dashed rgba(246,245,241,0.35);
+    font-family:var(--mono);
+  }
+  .hero-plate-row:first-of-type{ border-top:none; }
+  .hero-plate-row .label{ font-size:0.82rem; color:rgba(246,245,241,0.85); text-transform:uppercase; letter-spacing:0.04em; }
+  .hero-plate-row .time{ font-size:1.05rem; font-weight:700; color:var(--white); }
+  .hero-plate-foot{
+    margin-top:16px; padding-top:14px; border-top:1px dashed rgba(246,245,241,0.35);
+    font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:0.04em;
+    font-size:0.95rem; color:var(--marking); text-align:center;
+  }
+
+  /* ---------- Road divider (signature element) ---------- */
+  .road-divider{
+    position:relative; height:64px; background:var(--asphalt-2);
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .road-divider::before{
+    content:''; position:absolute; top:50%; left:0; right:0; height:6px;
+    transform:translateY(-50%);
+    background-image:repeating-linear-gradient(90deg, var(--marking) 0 40px, transparent 40px 76px);
+    animation:drive 2.4s linear infinite;
+  }
+  @keyframes drive{ from{ background-position-x:0; } to{ background-position-x:-76px; } }
+  @media (prefers-reduced-motion:reduce){
+    .road-divider::before{ animation:none; }
+  }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:80px 0; }
+  .section-head{ margin-bottom:44px; max-width:60ch; }
+  .kicker{
+    font-family:var(--mono); font-size:0.74rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--marking); margin-bottom:10px; display:block;
+  }
+  .section-head h2{ font-size:clamp(1.7rem,3.4vw,2.4rem); color:var(--white); margin-bottom:14px; }
+  .section-head p{ color:var(--white-dim); font-size:1rem; }
+
+  /* ---------- Features ---------- */
+  .features{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  @media (max-width:800px){ .features{ grid-template-columns:1fr; } }
+  .feature-card{
+    background:var(--asphalt-2); border:1px solid var(--line); border-radius:10px;
+    padding:28px 24px; position:relative; overflow:hidden;
+  }
+  .feature-card::after{
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--marking);
+  }
+  .feature-icon{ width:40px; height:40px; margin-bottom:18px; color:var(--marking); }
+  .feature-card h3{
+    font-size:1.1rem; color:var(--white); margin-bottom:10px; text-transform:none; letter-spacing:0;
+  }
+  .feature-card p{ color:var(--white-dim); font-size:0.94rem; }
+
+  /* ---------- Timings signboard ---------- */
+  .timings{ background:var(--asphalt-2); }
+  .signboard{
+    background:var(--sign-green);
+    border:4px solid var(--white);
+    border-radius:14px;
+    padding:8px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+  }
+  .signboard-inner{
+    border:2px dashed rgba(246,245,241,0.5);
+    border-radius:8px;
+    padding:34px 28px;
+  }
+  .signboard-title{
+    text-align:center; font-family:var(--display); text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--white); font-size:1.15rem; margin-bottom:28px;
+  }
+  .slot-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:18px;
+  }
+  @media (max-width:760px){ .slot-grid{ grid-template-columns:1fr; } }
+  .slot{
+    background:rgba(0,0,0,0.14);
+    border:1px solid rgba(246,245,241,0.25);
+    border-radius:8px; padding:20px; text-align:center;
+  }
+  .slot .slot-name{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:rgba(246,245,241,0.75); margin-bottom:10px;
+  }
+  .slot .slot-time{
+    font-family:var(--mono); font-weight:700; font-size:1.5rem; color:var(--white);
+  }
+  .signboard-unlimited{
+    margin-top:24px; text-align:center;
+    font-family:var(--display); text-transform:uppercase; letter-spacing:0.06em;
+    color:var(--marking); font-size:1rem;
+    border-top:1px dashed rgba(246,245,241,0.4); padding-top:20px;
+  }
+
+  /* ---------- Steps ---------- */
+  .how{ }
+  .how-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; position:relative; }
+  @media (max-width:800px){ .how-grid{ grid-template-columns:1fr; gap:28px; } }
+  .how-step{ padding:0 24px; position:relative; }
+  .how-step:first-child{ padding-left:0; }
+  .how-step:last-child{ padding-right:0; }
+  .how-step-mark{
+    font-family:var(--mono); font-size:0.75rem; color:var(--asphalt); background:var(--marking);
+    width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-weight:700; margin-bottom:16px;
+  }
+  .how-step h3{ font-size:1.05rem; color:var(--white); margin-bottom:8px; text-transform:none; letter-spacing:0; }
+  .how-step p{ color:var(--white-dim); font-size:0.92rem; }
+
+  /* ---------- CTA banner ---------- */
+  .cta-banner{
+    background:linear-gradient(135deg, var(--stop-red), var(--stop-red-dark));
+    border-radius:16px; padding:52px 40px; text-align:center;
+    margin:0 24px;
+  }
+  @media (max-width:640px){ .cta-banner{ padding:40px 22px; } }
+  .cta-banner h2{ color:var(--white); font-size:clamp(1.6rem,3.6vw,2.2rem); margin-bottom:14px; }
+  .cta-banner p{ color:rgba(246,245,241,0.88); margin-bottom:28px; font-size:1rem; }
+  .cta-banner .btn{ background:var(--white); color:var(--stop-red-dark); border-color:var(--white); }
+  .cta-banner .btn:hover{ background:var(--asphalt); color:var(--white); }
+  .cta-row{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+
+  /* ---------- Footer ---------- */
+  footer{ padding:64px 0 40px; border-top:1px solid var(--line); }
+  .footer-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px; margin-bottom:40px;
+  }
+  @media (max-width:760px){ .footer-grid{ grid-template-columns:1fr; } }
+  .footer-brand{ font-family:var(--display); text-transform:uppercase; letter-spacing:0.03em; font-size:1.1rem; margin-bottom:12px; }
+  .footer-grid p{ color:var(--white-dim); font-size:0.92rem; }
+  .footer-col h4{
+    font-family:var(--mono); font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--marking); margin-bottom:14px;
+  }
+  .footer-col a{
+    display:flex; align-items:center; gap:8px;
+    color:var(--white); font-size:0.95rem; margin-bottom:12px;
+  }
+  .footer-col a:hover{ color:var(--marking); }
+  .footer-bottom{
+    border-top:1px solid var(--line); padding-top:24px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    font-size:0.8rem; color:var(--white-dim); font-family:var(--mono);
+  }
+
+  /* ---------- Floating WhatsApp ---------- */
+  .float-wa{
+    position:fixed; right:20px; bottom:20px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:var(--sign-green);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 26px rgba(0,0,0,0.45);
+    border:2px solid rgba(246,245,241,0.25);
+    transition:transform .15s ease;
+  }
+  .float-wa:hover{ transform:scale(1.08); }
+  .float-wa svg{ width:28px; height:28px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" stroke="#F5C518" stroke-width="2"/>
+        <path d="M20 8L20 32M8 20L32 20" stroke="#F5C518" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="20" cy="20" r="6" fill="#F5C518"/>
+      </svg>
+      <span>Sooryadeva<small>Motor Driving School</small></span>
+    </div>
+    <div class="header-cta">
+      <a class="btn btn-call" href="tel:+917034969429"><span class="txt">Call</span> 70349 69429</a>
+      <a class="btn btn-whatsapp" href="https://wa.me/917034969429?text=Hi%2C%20I%20want%20to%20join%20Sooryadeva%20Motor%20Driving%20School" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.09c-.24.68-1.4 1.31-1.94 1.39-.5.08-1.12.11-1.81-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11 1 2.05 1.31 2.34 1.46.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.72-.17 1.4Z"/></svg>
+        WhatsApp Now
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <svg class="hero-road" viewBox="0 0 1120 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#1C1E22" stop-opacity="0"/>
+          <stop offset="1" stop-color="#1C1E22" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+      <polygon points="470,0 650,0 1120,620 0,620" fill="#24272D"/>
+      <polygon points="0,620 1120,620 900,340 220,340" fill="#2C2F35"/>
+      <line x1="560" y1="0" x2="560" y2="620" stroke="#F5C518" stroke-width="6" stroke-dasharray="26 30" opacity="0.55"/>
+      <rect x="0" y="0" width="1120" height="620" fill="url(#fade)"/>
+    </svg>
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow">Enrolling now &middot; Thiruvananthapuram</span>
+        <h1>Learn to drive.<br>On <em>your</em> time, not ours.</h1>
+        <p class="lead">Morning, evening or Sunday — unlimited classes at Sooryadeva Motor Driving School until you're confident behind the wheel.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-whatsapp" href="https://wa.me/917034969429?text=Hi%2C%20I%20want%20to%20join%20Sooryadeva%20Motor%20Driving%20School" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.09c-.24.68-1.4 1.31-1.94 1.39-.5.08-1.12.11-1.81-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11 1 2.05 1.31 2.34 1.46.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.72-.17 1.4Z"/></svg>
+            Book Your Slot on WhatsApp
+          </a>
+          <a class="btn btn-ghost-yellow" href="#timings">See Class Timings</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> Two numbers, one school — call or WhatsApp anytime</div>
+      </div>
+
+      <div class="hero-plate">
+        <div class="hero-plate-head"><span>Class Schedule</span><span>All 7 Days</span></div>
+        <div class="hero-plate-row"><span class="label">Morning</span><span class="time">6:00 – 9:00 AM</span></div>
+        <div class="hero-plate-row"><span class="label">Evening</span><span class="time">5:00 – 7:00 PM</span></div>
+        <div class="hero-plate-row"><span class="label">Sunday</span><span class="time">10:00 AM – 6:00 PM</span></div>
+        <div class="hero-plate-foot">Unlimited Classes Included</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="road-divider" role="presentation"></div>
+
+  <section class="why">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Why Sooryadeva</span>
+        <h2>Built around your schedule, not a timetable</h2>
+        <p>Most driving schools give you a handful of classes and a fixed slot. We give you as much practice as you need, whenever you can make it.</p>
+      </div>
+      <div class="features">
+
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="14" stroke="currentColor" stroke-width="2"/>
+            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            <path d="M20 6V12M20 28V34M6 20H12M28 20H34" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <h3>Unlimited classes</h3>
+          <p>Keep practicing until parking, reversing and traffic feel natural — no class limit, no clock-watching.</p>
+        </div>
+
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="20" cy="20" r="15" stroke="currentColor" stroke-width="2"/>
+            <path d="M20 11V20L26 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h3>Morning &amp; evening batches</h3>
+          <p>6 AM–9 AM or 5 PM–7 PM on weekdays — fit lessons in before work, college or after your day winds down.</p>
+        </div>
+
+        <div class="feature-card">
+          <svg class="feature-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="8" width="28" height="24" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M6 16H34M13 4V10M27 4V10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <h3>Open on Sundays too</h3>
+          <p>10 AM–6 PM every Sunday, so a busy weekday week never has to mean a missed lesson.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="timings" id="timings">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Timings</span>
+        <h2>Class hours, at a glance</h2>
+        <p>Pick whichever slot suits your day. All slots run every week and all include unlimited practice classes.</p>
+      </div>
+
+      <div class="signboard">
+        <div class="signboard-inner">
+          <div class="signboard-title">Sooryadeva &mdash; Weekly Timing Board</div>
+          <div class="slot-grid">
+            <div class="slot">
+              <div class="slot-name">Mon &ndash; Sat, Morning</div>
+              <div class="slot-time">6:00–9:00 AM</div>
+            </div>
+            <div class="slot">
+              <div class="slot-name">Mon &ndash; Sat, Evening</div>
+              <div class="slot-time">5:00–7:00 PM</div>
+            </div>
+            <div class="slot">
+              <div class="slot-name">Sunday</div>
+              <div class="slot-time">10:00 AM–6:00 PM</div>
+            </div>
+          </div>
+          <div class="signboard-unlimited">✦ Unlimited classes on every batch ✦</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="road-divider" role="presentation"></div>
+
+  <section class="how">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Getting started</span>
+        <h2>Three steps to your first lesson</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-step-mark">1</div>
+          <h3>Message us on WhatsApp</h3>
+          <p>Tap the WhatsApp button and tell us the slot you prefer — morning, evening or Sunday.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-mark">2</div>
+          <h3>We confirm your batch</h3>
+          <p>We'll reply with the next available class time and what to bring for your first session.</p>
+        </div>
+        <div class="how-step">
+          <div class="how-step-mark">3</div>
+          <h3>Start practicing</h3>
+          <p>Show up and start driving — with unlimited classes until you're ready and confident.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta-banner">
+      <h2>Ready to get behind the wheel?</h2>
+      <p>Message us now on WhatsApp — replies are quick, and slots fill up fast for morning batches.</p>
+      <div class="cta-row">
+        <a class="btn" href="https://wa.me/917034969429?text=Hi%2C%20I%20want%20to%20join%20Sooryadeva%20Motor%20Driving%20School" target="_blank" rel="noopener">WhatsApp 70349 69429</a>
+        <a class="btn" href="https://wa.me/919539530344?text=Hi%2C%20I%20want%20to%20join%20Sooryadeva%20Motor%20Driving%20School" target="_blank" rel="noopener">WhatsApp 95395 30344</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Sooryadeva Motor Driving School</div>
+        <p>Unlimited driving classes with morning, evening and Sunday batches. Learn at a pace and time that works for you.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+917034969429">📞 70349 69429</a>
+        <a href="tel:+919539530344">📞 95395 30344</a>
+        <a href="https://wa.me/917034969429" target="_blank" rel="noopener">💬 WhatsApp us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Class hours</h4>
+        <a href="#timings" style="cursor:default;">Mon–Sat: 6–9 AM &amp; 5–7 PM</a>
+        <a href="#timings" style="cursor:default;">Sunday: 10 AM–6 PM</a>
+        <a href="#timings" style="cursor:default;">Unlimited classes, every batch</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sooryadeva Motor Driving School</span>
+      <span>Built for learners who don't have a 9-to-5 schedule</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/917034969429?text=Hi%2C%20I%20want%20to%20join%20Sooryadeva%20Motor%20Driving%20School" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#F6F5F1" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2Zm5.8 14.09c-.24.68-1.4 1.31-1.94 1.39-.5.08-1.12.11-1.81-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.94-4.36-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.65.5.24.58.83 2 .9 2.15.07.15.12.32.02.51-.1.2-.15.32-.3.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11 1 2.05 1.31 2.34 1.46.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.13.07.72-.17 1.4Z"/></svg>
+</a>
+
+</body>
+</html>
